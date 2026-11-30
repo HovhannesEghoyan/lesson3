@@ -1,9 +1,11 @@
 package homework.employee;
 
+
+import homework.exception.CompanyNotFoundException;
+
 public class CompanyStorage {
     private Company[] companies = new Company[10];
     private int size = 0;
-
 
 
     private void extend() {
@@ -25,25 +27,29 @@ public class CompanyStorage {
 
         }
     }
+
     public void addCompany(Company company) {
-        if (getById(company.getCompanyID()) != null) {
-            System.out.println("Company with this ID already exists!");
-            return;
+        try {
+            if (getById(company.getCompanyID()) != null) {
+                System.out.println("Company with this ID already exists!");
+                return;
+            }
+        } catch (CompanyNotFoundException e) {
+            if (size == companies.length) {
+                extend();
+            }
+            companies[size++] = company;
+            System.out.println("Company added!");
         }
-        if (size == companies.length) {
-            extend();
-        }
-        companies[size++] = company;
-        System.out.println("Company added!");
     }
 
-    public Company getById(String id) {
+    public Company getById(String id) throws CompanyNotFoundException {
         for (int i = 0; i < size; i++) {
             if (companies[i].getCompanyID().equals(id)) {
                 return companies[i];
             }
         }
-        return null;
+        throw new CompanyNotFoundException("Company with this id not found");
     }
 
 

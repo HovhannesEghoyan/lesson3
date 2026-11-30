@@ -1,5 +1,7 @@
 package homework.employee;
 
+import homework.exception.InvalidSalaryException;
+
 import java.util.Objects;
 
 public class Employee {
@@ -10,17 +12,38 @@ public class Employee {
     private double salary;
     private Company company;
     private String position;
+    private EmployeeStatus status;
+    private Department department;
 
-    public Employee() {
+    public Employee(){
+
     }
 
-    public Employee(String name, String surname, String employeeID, double salary, Company company, String position) {
+    public EmployeeStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(EmployeeStatus status) {
+        this.status = status;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public Employee(String name, String surname, String employeeID, double salary, Company company, String position, EmployeeStatus status, Department department) {
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
         this.salary = salary;
         this.company = company;
         this.position = position;
+        this.status=status;
+        this.department=department;
     }
 
 
@@ -57,6 +80,9 @@ public class Employee {
     }
 
     public void setSalary(double salary) {
+        if (salary<=0){
+            throw new InvalidSalaryException("Salary can't be 0, wrong salary");
+        }
         this.salary = salary;
     }
 
@@ -85,6 +111,8 @@ public class Employee {
                 ", salary=" + salary +
                 ", company=" + company +
                 ", position='" + position + '\'' +
+                ", status=" + status +
+                ", department=" + department +
                 '}';
     }
 

@@ -1,19 +1,30 @@
 package homework.employee;
 
+import homework.exception.DuplicateEmployeeException;
+import homework.exception.EmployeeNotFoundException;
+
 public class EmployeeStorage {
     private Employee[] array = new Employee[10];
     private int size = 0;
 
-    public void addEmployee(Employee employee) {
-        if (getById(employee.getEmployeeID()) != null) {
-            System.out.println("Employee with this ID already exists!");
-            return;
+    public void addEmployee(Employee employee) throws DuplicateEmployeeException {
+        try {
+            if (getById(employee.getEmployeeID()) != null) {
+                System.out.println("Employee with this ID already exists!");
+            }
+        } catch (EmployeeNotFoundException e) {
+            if (size == array.length) {
+                extend();
+            }
+
+            array[size++] = employee;
+            System.out.println("Employee added!");
+            throw new DuplicateEmployeeException("Employee with this ID already exists");
+
+
         }
-        if (size == array.length) {
-            extend();
-        }
-        array[size++] = employee;
-        System.out.println("Employee added!");
+
+
     }
 
     private void extend() {
@@ -34,25 +45,26 @@ public class EmployeeStorage {
         }
     }
 
-    public Employee getById(String id) {
+    public Employee getById(String id) throws EmployeeNotFoundException {
         for (int i = 0; i < size; i++) {
             if (array[i].getEmployeeID().equals(id)) {
                 return array[i];
             }
         }
-        return null;
+        throw new EmployeeNotFoundException("Employee with this ID not found");
     }
 
-    public void searchByID(String id) {
+    public void searchByID(String id) throws EmployeeNotFoundException {
         Employee employee = getById(id);
         if (employee != null) {
             System.out.println(employee);
         } else {
-            System.out.println("Employee with this ID not found");
+            throw new EmployeeNotFoundException("Employee with this id not found");
+
         }
     }
 
-    public void changeEmployeeCompany(String employeeId, Company newCompany) {
+    public void changeEmployeeCompany(String employeeId, Company newCompany) throws EmployeeNotFoundException {
         Employee employee = getById(employeeId);
         if (employee == null) {
             System.out.println("Employee with ID " + employeeId + " not found!");
@@ -62,7 +74,7 @@ public class EmployeeStorage {
         System.out.println("Employee's company changed");
     }
 
-    public void printEmployeeCompany(String employeeId) {
+    public void printEmployeeCompany(String employeeId) throws EmployeeNotFoundException {
         Employee employee = getById(employeeId);
         if (employee == null) {
             System.out.println("Employee with ID " + employeeId + " not found!");
@@ -131,6 +143,33 @@ public class EmployeeStorage {
         }
         if (!found) {
             System.out.println("There is no employee in this company");
+        }
+    }
+
+    public void searchEmployeeByStatus(EmployeeStatus status) {
+        boolean isRun = false;
+        for (int i = 0; i < size; i++) {
+            if (array[i].getStatus().equals(status)) {
+                System.out.println(array[i]);
+                isRun = true;
+            }
+
+        }
+if (!isRun){
+    System.out.println("Employee with this status not found");
+}
+    }
+    public void searchEmployeeByDepartment(Department department){
+        boolean isRun=false;
+        for (int i = 0; i <size; i++) {
+            if (array[i].getDepartment().equals(department)){
+                System.out.println(array[i]);
+                isRun=true;
+            }
+
+        }
+        if (!isRun){
+            System.out.println("Employee with this department not found");
         }
     }
 
