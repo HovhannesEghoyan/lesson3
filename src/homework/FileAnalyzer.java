@@ -1,8 +1,6 @@
 package homework;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 
 public class FileAnalyzer {
 
@@ -115,6 +113,51 @@ public class FileAnalyzer {
             }
         }
         return longestLine;
+    }
+
+    public int countSentences(String path) throws IOException {
+        int count = 0;
+        try (BufferedReader bufferedReader = new BufferedReader(new FileReader(path))) {
+            int ch;
+            while ((ch = bufferedReader.read()) != -1) {
+                char cast = (char) ch;
+                if (cast == '.' || cast == '!' || cast == '?') {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+
+//    public void writeAnalysisToFile(String path, String outputPath) throws IOException {
+//        try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(outputPath))) {
+//            bufferedWriter.write("FIle analysis  report");
+//            bufferedWriter.write(countWords(path));
+//            bufferedWriter.write(countCharacters(path));
+//            bufferedWriter.write(countLines(path));
+//            bufferedWriter.write(countWordOccurrences(path,"a"));
+//            bufferedWriter.write(countSentences(path));
+//            bufferedWriter.write(findLongestWord(path));
+//            bufferedWriter.write(findLongestLine(path));
+//
+//            bufferedWriter.newLine();
+//        }
+//    }
+    public void writeAnalysisToFile(String path, String outputPath) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outputPath))) {
+            writer.write("File Analysis Report");
+            writer.newLine();
+            writer.newLine();
+            writer.write("Total words: " + countWords(path));
+            writer.newLine();
+            writer.write("Total characters: " + countCharacters(path));
+            writer.newLine();
+            writer.write("Total lines: " + countLines(path));
+            writer.newLine();
+            writer.write("Longest word: " + findLongestWord(path));
+            writer.newLine();
+            writer.write("Longest line: " + findLongestLine(path));
+        }
     }
 }
 
